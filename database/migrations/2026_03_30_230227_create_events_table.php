@@ -13,13 +13,13 @@ return new class extends Migration
     {
         Schema::create('events', function (Blueprint $table) {
             $table->id();
-            $table->foreignId("user_id")->constrained("users")->onDelete("cascade");
-            $table->string("title");
-            $table->text("description")->nullable();
-            $table->dateTime("event_datetime");
-            $table->string("location");
-            $table->integer("capacity")->nullable();
-            $table->string("status")->default("active");
+            $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
+            $table->string('title');
+            $table->text('description')->nullable();
+            $table->dateTime('event_datetime');
+            $table->string('location');
+            $table->integer('capacity')->nullable();
+            $table->string('status')->default('active');
             $table->timestamps();
         });
     }

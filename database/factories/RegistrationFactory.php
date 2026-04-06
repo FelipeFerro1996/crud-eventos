@@ -2,9 +2,9 @@
 
 namespace Database\Factories;
 
+use App\Models\Event;
 use App\Models\Registration;
 use App\Models\User;
-use App\Models\Event;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class RegistrationFactory extends Factory

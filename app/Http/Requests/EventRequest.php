@@ -6,7 +6,6 @@ use Illuminate\Foundation\Http\FormRequest;
 
 class EventRequest extends FormRequest
 {
-
     public function authorize(): bool
     {
         return true;
@@ -33,5 +32,4 @@ class EventRequest extends FormRequest
             'location.required' => 'O local é obrigatório',
         ];
     }
-    
 }

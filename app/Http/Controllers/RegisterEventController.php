@@ -9,13 +9,12 @@ use App\Services\EventRegistrationService;
 
 class RegisterEventController extends Controller
 {
-
     public function __construct(
         protected EventRegistrationService $service_registration
-    )
-    {}
-    
-    public function register(RegisterEventRequest $request){
+    ) {}
+
+    public function register(RegisterEventRequest $request)
+    {
 
         $dto = RegisterForEventDTO::fromArray($request->validated());
 
@@ -25,7 +24,8 @@ class RegisterEventController extends Controller
 
     }
 
-    public function cancel(Registration $registration){
+    public function cancel(Registration $registration)
+    {
 
         $this->service_registration->cancel($registration);
 
@@ -33,12 +33,12 @@ class RegisterEventController extends Controller
 
     }
 
-    public function minhasInscricoes(){
+    public function minhasInscricoes()
+    {
 
         $events = $this->service_registration->minhasInscricoes();
 
         return view('events.inscricoes', ['events' => $events])->with('success', 'Registro efetuado com sucesso!');
 
     }
-
 }

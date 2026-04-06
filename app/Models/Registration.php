@@ -9,9 +9,9 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Registration extends Model
 {
-    use HasFactory;
     use BelongsToUser;
-    
+    use HasFactory;
+
     protected $fillable = [
         'event_id',
         'registered_at',

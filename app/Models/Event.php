@@ -28,11 +28,13 @@ class Event extends Model
         'event_datetime' => 'datetime',
     ];
 
-    public function getDataFormatadaAttribute(){
+    public function getDataFormatadaAttribute()
+    {
         return Carbon::parse($this->event_datetime)->format('d/m/Y H:i');
     }
 
-    public function registrations(){
+    public function registrations()
+    {
         return $this->hasMany(Registration::class, 'event_id', 'id');
     }
 

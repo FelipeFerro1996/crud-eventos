@@ -12,13 +12,13 @@ use Illuminate\Validation\ValidationException;
 uses(RefreshDatabase::class);
 
 beforeEach(function () {
-    $this->service = new EventRegistrationService();
+    $this->service = new EventRegistrationService;
 });
 
-it("should register a user for an event", function () {
+it('should register a user for an event', function () {
     $user = User::factory()->create();
-    $event = Event::factory()->create(["capacity" => 10]);
-    
+    $event = Event::factory()->create(['capacity' => 10]);
+
     $this->actingAs($user);
 
     $dto = new RegisterForEventDTO(
@@ -30,21 +30,21 @@ it("should register a user for an event", function () {
     expect($registration)->toBeInstanceOf(Registration::class);
     expect($registration->user_id)->toBe($user->id);
     expect($registration->event_id)->toBe($event->id);
-    $this->assertDatabaseHas("registrations", [
-        "user_id" => $user->id,
-        "event_id" => $event->id,
+    $this->assertDatabaseHas('registrations', [
+        'user_id' => $user->id,
+        'event_id' => $event->id,
     ]);
 });
 
-it("should not allow registration if the event is full", function () {
+it('should not allow registration if the event is full', function () {
     $userTryingToRegister = User::factory()->create();
     $userFillingCapacity = User::factory()->create();
-    $event = Event::factory()->create(["capacity" => 1]);
+    $event = Event::factory()->create(['capacity' => 1]);
 
     $this->actingAs($userFillingCapacity);
 
     Registration::create([
-        "event_id" => $event->id,
+        'event_id' => $event->id,
     ]);
 
     $this->actingAs($userTryingToRegister);
@@ -54,16 +54,16 @@ it("should not allow registration if the event is full", function () {
     ]);
 
     $this->service->register($dto);
-})->throws(ValidationException::class, "Este evento está lotado.");
+})->throws(ValidationException::class, 'Este evento está lotado.');
 
-it("should not allow duplicate registration for the same event", function () {
+it('should not allow duplicate registration for the same event', function () {
     $user = User::factory()->create();
     $event = Event::factory()->create();
 
     $this->actingAs($user);
 
     Registration::create([
-        "event_id" => $event->id,
+        'event_id' => $event->id,
     ]);
 
     $dto = new RegisterForEventDTO(
@@ -71,12 +71,12 @@ it("should not allow duplicate registration for the same event", function () {
     );
 
     $this->service->register($dto);
-})->throws(ValidationException::class, "Você já está inscrito neste evento.");
+})->throws(ValidationException::class, 'Você já está inscrito neste evento.');
 
-it("should not allow registration for a past event", function () {
+it('should not allow registration for a past event', function () {
     $user = User::factory()->create();
     $event = Event::factory()->create([
-        "event_datetime" => Carbon::now()->subDay(),
+        'event_datetime' => Carbon::now()->subDay(),
     ]);
 
     $this->actingAs($user); // Simula o usuário logado
@@ -86,7 +86,7 @@ it("should not allow registration for a past event", function () {
     );
 
     $this->service->register($dto);
-})->throws(ValidationException::class, "Não é possível se inscrever em eventos que já aconteceram.");
+})->throws(ValidationException::class, 'Não é possível se inscrever em eventos que já aconteceram.');
 
 it("should cancel a user's registration for an event", function () {
     $user = User::factory()->create();
@@ -95,13 +95,13 @@ it("should cancel a user's registration for an event", function () {
     $this->actingAs($user);
 
     $registration = Registration::create([
-        "event_id" => $event->id,
+        'event_id' => $event->id,
     ]);
 
     $result = $this->service->cancel($registration);
 
     expect($result)->toBeTrue();
-    $this->assertDatabaseMissing("registrations", [
-        "id" => $registration->id,
+    $this->assertDatabaseMissing('registrations', [
+        'id' => $registration->id,
     ]);
 });

@@ -6,15 +6,13 @@ use App\DataTransferObjects\EventDTO;
 use App\Http\Requests\EventRequest;
 use App\Models\Event;
 use App\Services\EventService;
-use Illuminate\Http\Request;
 
 class EventController extends Controller
 {
-
     public function __construct(
         protected EventService $eventService
-    ) 
-    {}
+    ) {}
+
     /**
      * Display a listing of the resource.
      */
@@ -24,7 +22,7 @@ class EventController extends Controller
         $events = $this->eventService->list();
 
         $dados = [
-            'events' => $events
+            'events' => $events,
         ];
 
         return view('events.index', $dados);
@@ -41,10 +39,7 @@ class EventController extends Controller
     /**
      * Show event.
      */
-    public function show()
-    {
-
-    }
+    public function show() {}
 
     /**
      * Store a newly created resource in storage.
@@ -55,7 +50,7 @@ class EventController extends Controller
 
         $this->eventService->store($eventDTO);
 
-        return redirect()->route('events.index')->with('success', 'Evento criado com sucesso!');;
+        return redirect()->route('events.index')->with('success', 'Evento criado com sucesso!');
     }
 
     /**
@@ -63,7 +58,7 @@ class EventController extends Controller
      */
     public function edit(Event $event)
     {
-        return view('events.create', compact('event')); 
+        return view('events.create', compact('event'));
     }
 
     /**
@@ -88,11 +83,12 @@ class EventController extends Controller
         return redirect()->route('events.index')->with('success', 'Evento excluído com sucesso!');
     }
 
-    public function nextEvents(){
+    public function nextEvents()
+    {
         $events = $this->eventService->nextEvents();
 
         $dados = [
-            'events' => $events
+            'events' => $events,
         ];
 
         return view('events.nextEvents', $dados);

@@ -23,7 +23,7 @@ class RegisterEventRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'event_id' => 'required|exists:events,id'
+            'event_id' => 'required|exists:events,id',
         ];
     }
 

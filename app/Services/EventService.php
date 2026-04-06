@@ -1,4 +1,4 @@
-<?php 
+<?php
 
 namespace App\Services;
 
@@ -9,19 +9,22 @@ use Illuminate\Support\Facades\Auth;
 
 class EventService
 {
-
-    public function list(){
+    public function list()
+    {
         $events = Event::where('user_id', Auth::id())->paginate(10);
+
         return $events;
     }
 
-    public function store(EventDTO $dados): Event{
+    public function store(EventDTO $dados): Event
+    {
 
         return Event::create($dados->toArray());
 
     }
 
-    public function update(EventDTO $dados, Event $event): Event{
+    public function update(EventDTO $dados, Event $event): Event
+    {
 
         $event->update($dados->toArray());
 
@@ -34,12 +37,13 @@ class EventService
         return $event->delete();
     }
 
-    public function nextEvents(){
+    public function nextEvents()
+    {
         $events = Event::where('event_datetime', '>=', Carbon::now())
             ->with('inscricaoUsuariosLogado')
             ->orderBy('event_datetime', 'asc')
             ->paginate(10);
+
         return $events;
     }
-
 }

@@ -22,7 +22,7 @@ trait BelongsToUser
     protected static function bootBelongsToUser()
     {
         static::creating(function ($model) {
-            if (Auth::check() && !$model->user_id) {
+            if (Auth::check() && ! $model->user_id) {
                 $model->user_id = Auth::id();
             }
         });

@@ -5,9 +5,9 @@ namespace App\Services;
 use App\DataTransferObjects\RegisterForEventDTO;
 use App\Models\Event;
 use App\Models\Registration;
-use Illuminate\Validation\ValidationException;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\ValidationException;
 
 class EventRegistrationService
 {
@@ -15,27 +15,27 @@ class EventRegistrationService
     {
         $event = Event::find($dto->event_id);
 
-        if (!$event) {
+        if (! $event) {
             throw ValidationException::withMessages([
-                'event_id' => 'Evento não encontrado.'
+                'event_id' => 'Evento não encontrado.',
             ]);
         }
 
         if (Registration::where('user_id', Auth::id())->where('event_id', $event->id)->exists()) {
             throw ValidationException::withMessages([
-                'event_id' => 'Você já está inscrito neste evento.'
+                'event_id' => 'Você já está inscrito neste evento.',
             ]);
         }
 
         if ($event->capacity !== null && $event->registrations->count() >= $event->capacity) {
             throw ValidationException::withMessages([
-                'event_id' => 'Este evento está lotado.'
+                'event_id' => 'Este evento está lotado.',
             ]);
         }
 
         if (Carbon::parse($event->event_datetime)->isPast()) {
             throw ValidationException::withMessages([
-                'event_id' => 'Não é possível se inscrever em eventos que já aconteceram.'
+                'event_id' => 'Não é possível se inscrever em eventos que já aconteceram.',
             ]);
         }
 
@@ -49,7 +49,8 @@ class EventRegistrationService
         return $registration->delete();
     }
 
-    public function minhasInscricoes(){
+    public function minhasInscricoes()
+    {
 
         return Auth::user()->minhasInscricoes()->paginate(10);
 

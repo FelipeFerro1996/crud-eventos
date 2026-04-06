@@ -39,6 +39,14 @@ class EventController extends Controller
     }
 
     /**
+     * Show event.
+     */
+    public function show()
+    {
+
+    }
+
+    /**
      * Store a newly created resource in storage.
      */
     public function store(EventRequest $request)
@@ -78,5 +86,15 @@ class EventController extends Controller
         $this->eventService->destroy($event);
 
         return redirect()->route('events.index')->with('success', 'Evento excluído com sucesso!');
+    }
+
+    public function nextEvents(){
+        $events = $this->eventService->nextEvents();
+
+        $dados = [
+            'events' => $events
+        ];
+
+        return view('events.nextEvents', $dados);
     }
 }

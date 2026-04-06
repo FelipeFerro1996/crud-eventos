@@ -4,12 +4,14 @@ namespace App\Services;
 
 use App\DataTransferObjects\EventDTO;
 use App\Models\Event;
+use Carbon\Carbon;
+use Illuminate\Support\Facades\Auth;
 
 class EventService
 {
 
     public function list(){
-        $events = Event::paginate(10);
+        $events = Event::where('user_id', Auth::id())->paginate(10);
         return $events;
     }
 
@@ -30,6 +32,14 @@ class EventService
     public function destroy(Event $event): bool
     {
         return $event->delete();
+    }
+
+    public function nextEvents(){
+        $events = Event::where('event_datetime', '>=', Carbon::now())
+            ->with('inscricaoUsuariosLogado')
+            ->orderBy('event_datetime', 'asc')
+            ->paginate(10);
+        return $events;
     }
 
 }

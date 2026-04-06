@@ -24,6 +24,10 @@
                         {{ __('Minhas Inscrições') }}
                     </x-nav-link>
 
+                    <x-nav-link :href="route('events.next')" :active="request()->routeIs('events.next')">
+                        {{ __('Próximos Eventos') }}
+                    </x-nav-link>
+
                 </div>
             </div>
 
@@ -86,6 +90,10 @@
 
             <x-responsive-nav-link :href="route('minhasInscricoes')" :active="request()->routeIs('minhasInscricoes')">
                 {{ __('Minhas Inscrições') }}
+            </x-responsive-nav-link>
+
+            <x-responsive-nav-link :href="route('events.next')" :active="request()->routeIs('events.next')">
+                {{ __('Próximos Eventos') }}
             </x-responsive-nav-link>
 
         </div>

@@ -19,6 +19,7 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
     Route::resource('events', EventController::class);
+    Route::get('next-events', [EventController::class, 'nextEvents'])->name('events.next');
 
     Route::get('/minhasInscricoes', [RegisterEventController::class, 'minhasInscricoes'])->name('minhasInscricoes');
     Route::post('/events/register', [RegisterEventController::class, 'register'])->name('events.register');

@@ -37,15 +37,29 @@
                                     <td>{{$event->title ?? ''}}</td>
                                     <td>{{$event->event_datetime ?? ''}}</td>
                                     <td>{{$event->location ?? ''}}</td>
-                                    <td class="d-flex justify-content-around">
-                                        <a class="bi bi-pencil-square text-primary" href="{{ route('events.edit', $event->id) }}"></a>
+                                    <td class="d-flex justify-content-center">
+                                        <a class="btn btn-sm m-1 btn-secondary" type="button" href="{{ route('events.edit', $event->id) }}">
+                                            <i class="bi bi-pencil-square"></i>
+                                        </a>
+
+                                        <button 
+                                            type="button" 
+                                            class="btn btn-sm m-1 btn-primary btn-registrations"
+                                            data-url="{{ route('eventRegistrations',$event->id) }}"
+                                            data-bs-toggle="modal" 
+                                            data-bs-target="#modalRegistrationsEvent">
+                                            <i class="bi bi-people"></i>
+                                        </button>
+
                                         <form action="{{ route('events.destroy', $event->id) }}" method="POST" class="form-confirm"
                                             data-title="Excluir evento?"
                                             data-text="Essa ação não pode ser desfeita!"
                                             data-confirm="Sim, excluir!">
                                             @csrf
                                             @method('DELETE')
-                                            <button class="btn btn-danger btn-sm">Excluir</button>
+                                            <button class="btn btn-danger btn-sm m-1">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
                                         </form>
                                     </td>
                                 </tr>
@@ -63,6 +77,22 @@
                         {{ $events->links() }}
                     </div>
                 @endif
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalRegistrationsEvent" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+            
+            <div class="modal-header">
+                <h5 class="modal-title">Editar</h5>
+            </div>
+
+            <div class="modal-body" id="modal-content">
+                <p>Carregando...</p>
+            </div>
+
             </div>
         </div>
     </div>

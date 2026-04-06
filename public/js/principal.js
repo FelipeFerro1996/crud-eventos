@@ -22,3 +22,25 @@ document.querySelectorAll('.form-confirm').forEach(form => {
         });
     });
 });
+
+document.addEventListener('DOMContentLoaded', function () {
+
+    const buttons = document.querySelectorAll('.btn-registrations');
+
+    buttons.forEach(button => {
+        button.addEventListener('click', function () {
+            const url = this.getAttribute('data-url');
+
+            axios.get(url)
+                .then(response => {
+                    document.getElementById('modal-content').innerHTML = response.data;
+                })
+                .catch(error => {
+                    console.error(error);
+                    document.getElementById('modal-content').innerHTML = 
+                        '<p class="text-danger">Erro ao carregar</p>';
+                });
+        });
+    });
+
+});

@@ -24,6 +24,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/minhasInscricoes', [RegisterEventController::class, 'minhasInscricoes'])->name('minhasInscricoes');
     Route::post('/events/register', [RegisterEventController::class, 'register'])->name('events.register');
     Route::delete('/events/cancel/{registration}', [RegisterEventController::class, 'cancel'])->name('events.cancel');
+    Route::get('/eventRegistrations/{event}', [RegisterEventController::class, 'eventRegistrations'])->name('eventRegistrations');
 
 });
 

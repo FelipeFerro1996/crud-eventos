@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\RegisterEventController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -18,6 +19,10 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
     Route::resource('events', EventController::class);
+
+    Route::get('/minhasInscricoes', [RegisterEventController::class, 'minhasInscricoes'])->name('minhasInscricoes');
+    Route::post('/events/register', [RegisterEventController::class, 'register'])->name('events.register');
+    Route::delete('/events/cancel/{registration}', [RegisterEventController::class, 'cancel'])->name('events.cancel');
     
 });
 

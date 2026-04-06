@@ -20,6 +20,10 @@
                         {{ __('Eventos') }}
                     </x-nav-link>
 
+                    <x-nav-link :href="route('minhasInscricoes')" :active="request()->routeIs('minhasInscricoes')">
+                        {{ __('Minhas Inscrições') }}
+                    </x-nav-link>
+
                 </div>
             </div>
 
@@ -78,6 +82,10 @@
 
             <x-responsive-nav-link :href="route('events.index')" :active="request()->routeIs('events.index')">
                 {{ __('Eventos') }}
+            </x-responsive-nav-link>
+
+            <x-responsive-nav-link :href="route('minhasInscricoes')" :active="request()->routeIs('minhasInscricoes')">
+                {{ __('Minhas Inscrições') }}
             </x-responsive-nav-link>
 
         </div>

@@ -39,13 +39,13 @@
                                     <td>{{$event->location ?? ''}}</td>
                                     <td class="d-flex justify-content-around">
                                         <a class="bi bi-pencil-square text-primary" href="{{ route('events.edit', $event->id) }}"></a>
-                                        <form class="form-delete" action="{{ route('events.destroy', $event->id) }}" method="POST">
+                                        <form action="{{ route('events.destroy', $event->id) }}" method="POST" class="form-confirm"
+                                            data-title="Excluir evento?"
+                                            data-text="Essa ação não pode ser desfeita!"
+                                            data-confirm="Sim, excluir!">
                                             @csrf
                                             @method('DELETE')
-
-                                            <button type="submit" style="border: none; background: none;">
-                                                <i class="bi bi-trash text-danger"></i>
-                                            </button>
+                                            <button class="btn btn-danger btn-sm">Excluir</button>
                                         </form>
                                     </td>
                                 </tr>

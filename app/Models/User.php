@@ -29,4 +29,9 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function minhasInscricoes()
+    {
+        return $this->belongsToMany(Event::class, 'registrations', 'user_id', 'event_id');
+    }
 }

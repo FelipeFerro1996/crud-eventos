@@ -53,6 +53,15 @@
             </script>
         @endif
 
+        @if ($errors->any())
+            <script>
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Erro',
+                    text: '{{ $errors->first() }}'
+                });
+            </script>
+        @endif
         <script src="{{ asset('js/principal.js') }}"></script>
 
     </body>
